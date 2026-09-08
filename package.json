@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "next dev",
     "qa:typography": "node scripts/qa-typography.mjs",
-    "build": "npm run qa:typography && next build",
+    "qa:seo": "node scripts/qa-seo.mjs",
+    "build": "npm run qa:typography && npm run qa:seo && next build",
     "start": "next start"
   },
   "dependencies": {
