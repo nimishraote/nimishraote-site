@@ -75,5 +75,14 @@ check(
   !/text-lg leading-8 text-slate-300|text-base leading-8 text-slate-300|text-sm leading-7 text-slate-300|text-sm leading-6 text-slate-300/.test(presentation),
 );
 
+
+// Navigation uses the same catalog as the index and is present on every article.
+const thoughtCatalog = read('lib/thoughts.ts');
+const catalogEntries = [...thoughtCatalog.matchAll(/number: "(\d+)",[\s\S]*?href: "([^"]+)"/g)];
+check('Thoughts index and article sidebar share one catalog', thoughts.includes('import { thoughts } from "../../lib/thoughts"') && article.includes('import { thoughts } from "../lib/thoughts"') && article.includes('thoughts.map('));
+check('Catalog links cover all article routes exactly once', catalogEntries.length === articlePages.length && new Set(catalogEntries.map(entry => entry[2])).size === articlePages.length && catalogEntries.every(entry => fs.existsSync('app' + entry[2] + '/page.tsx') && read('app' + entry[2] + '/page.tsx').includes('number="' + entry[1] + '"')));
+check('Current article is highlighted accessibly', article.includes('thought.number === number') && article.includes('aria-current={current ? "page" : undefined}') && article.includes('Currently reading'));
+check('Sidebar stays sticky on wide screens and follows reactions on smaller screens', article.includes('xl:sticky xl:top-6') && article.includes('xl:grid-cols-[minmax(0,856px)_minmax(0,264px)]') && article.indexOf('<ReactionBar') < article.indexOf('<aside') && !article.includes('relative overflow-hidden border-t border-white/10 bg-[#171222]'));
+
 console.log(`[PRESENTATION QA] ${failures ? 'FAILED' : 'PASSED'} with ${failures} failure(s).`);
 if (failures) process.exitCode = 1;
