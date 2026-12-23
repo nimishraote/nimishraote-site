@@ -159,11 +159,11 @@ export function ReactionBar({ articleId }: ReactionBarProps) {
     <div className="mt-8 rounded-[1.5rem] border border-white/10 bg-white/5 p-4 sm:p-5">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <div className="site-meta-copy font-semibold text-white">React to this article</div>
+          <div className="site-meta-copy font-semibold text-white">What did you think?</div>
           <div className="site-meta-copy mt-1 text-slate-400">
             {hasReacted
               ? "Thanks. Your reaction has been counted."
-              : "Pick one reaction. Everyone can see the totals."}
+              : "I would love to hear what you think. Your feedback is anonymous."}
           </div>
         </div>
 
