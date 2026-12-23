@@ -10,6 +10,7 @@ export const PUBLIC_PATHS = [
   "/thoughts/why-building-small-things-still-matters-even-for-leaders",
   "/thoughts/the-hidden-job-of-leadership-is-looking-calmer-than-you-feel",
   "/thoughts/treat-the-business-like-it-is-yours",
+  "/thoughts/the-world-beyond-my-own",
 ] as const;
 
 function absoluteUrl(path: string) {

@@ -28,6 +28,12 @@ const thoughts = [
       "Reflections on leaving TikTok, what I am carrying forward, and the opportunity ahead at Fanatics.",
     href: "/thoughts/treat-the-business-like-it-is-yours",
   },
+  {
+    number: "05",
+    title: "The World Beyond My Own",
+    excerpt: "A personal reflection on travel, culture, and how experiencing the world has shaped my perspective on life.",
+    href: "/thoughts/the-world-beyond-my-own",
+  },
 ];
 
 export default function ThoughtsPage() {

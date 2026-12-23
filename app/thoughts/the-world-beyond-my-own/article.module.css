@@ -1,0 +1,34 @@
+.content{font-size:16px;line-height:26px;min-width:0}
+.content p{margin:0 0 16px}
+.content p:last-of-type{margin-bottom:26px}
+.content figure{margin:0;min-width:0}
+.content figure img{width:100%;height:auto;display:block;border-radius:12px;object-fit:cover}
+.content figcaption{font-size:11.5px;line-height:1.45;color:#a5a8b9;margin:7px 0 0}
+.content :global(.cover-photo){margin:0 0 24px}
+.content :global(.cover-photo) img{aspect-ratio:16/9}
+.content :global(.photo-grid){display:grid;gap:12px;margin:24px 0}
+.content :global(.cols-3){grid-template-columns:repeat(3,minmax(0,1fr))}
+.content :global(.cols-2){grid-template-columns:repeat(2,minmax(0,1fr))}
+.content :global(.photo-grid) img{aspect-ratio:4/5;object-position:center}
+.content :global(.china) img{object-position:35% center}
+.content :global(.milan) img{object-position:45% center}
+.content :global(.iceland) img{object-position:55% center}
+.content :global(.night) img{object-position:center 75%}
+.content :global(.wide-photo){margin:24px 0}
+.content :global(.wide-photo) img{aspect-ratio:16/8;object-position:50% 40%}
+.content :global(.closing-photo){margin:26px 0 0}
+.content :global(.closing-photo) img{aspect-ratio:16/9;object-position:center 59%}
+.content :global(.footer){margin-top:24px;padding-top:20px;border-top:1px solid #ffffff1a;color:#a5a8b9;font-size:13px;display:flex;justify-content:space-between;gap:12px}
+.content :global(.footer) a{color:#fcd34d}
+@media(max-width:640px){
+ .page main>section:last-of-type>div:global(.relative.mx-auto){padding:24px 12px}
+ .page article{border-radius:22px;padding:18px}
+ .content :global(.photo-grid){gap:10px}
+ .content :global(.cols-3){grid-template-columns:repeat(2,minmax(0,1fr))}
+ .content :global(.cols-3) figure:last-child{grid-column:1/-1}
+ .content :global(.cols-3) figure:last-child img{aspect-ratio:16/10}
+ .content :global(.photo-grid) img{border-radius:9px}
+ .content figcaption{font-size:11px}
+ .content :global(.footer){flex-wrap:wrap}
+ .content :global(.closing-photo) img{aspect-ratio:4/3}
+}
