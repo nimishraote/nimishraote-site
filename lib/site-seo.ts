@@ -83,11 +83,49 @@ export function homeStructuredData() {
   };
 }
 
+function breadcrumbStructuredData(items: { name: string; path: string }[]) {
+  return {
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      item: absoluteUrl(item.path),
+    })),
+  };
+}
+
+export function thoughtsStructuredData() {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": absoluteUrl("/thoughts") + "#collection",
+        url: absoluteUrl("/thoughts"),
+        name: "Thoughts",
+        isPartOf: { "@id": SITE_URL + "/#website" },
+        mainEntity: {
+          "@type": "ItemList",
+          itemListElement: thoughts.map((thought, index) => ({
+            "@type": "ListItem",
+            position: index + 1,
+            name: thought.title,
+            url: absoluteUrl(thought.href),
+          })),
+        },
+      },
+      breadcrumbStructuredData([{ name: "Home", path: "/" }, { name: "Thoughts", path: "/thoughts" }]),
+    ],
+  };
+}
+
 export function articleStructuredData(number: string) {
   const thought = getThought(number);
   const url = absoluteUrl(thought.href);
   return {
     "@context": "https://schema.org",
+    "@graph": [{
     "@type": "BlogPosting",
     "@id": url + "#article",
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
@@ -100,5 +138,11 @@ export function articleStructuredData(number: string) {
     ...(thought.datePublished ? { datePublished: thought.datePublished } : {}),
     ...(thought.dateModified ? { dateModified: thought.dateModified } : {}),
     ...(thought.images?.length ? { image: thought.images.map(absoluteUrl) } : {}),
+    isPartOf: { "@id": absoluteUrl("/thoughts") + "#collection" },
+    }, breadcrumbStructuredData([
+      { name: "Home", path: "/" },
+      { name: "Thoughts", path: "/thoughts" },
+      { name: thought.title, path: thought.href },
+    ])],
   };
 }
