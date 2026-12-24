@@ -3,6 +3,8 @@ import { ReactNode } from "react";
 
 import { ReactionBar } from "./reaction-bar";
 import { thoughts } from "../lib/thoughts";
+import { articleStructuredData } from "../lib/site-seo";
+import { JsonLd } from "./json-ld";
 
 type ThoughtArticleLayoutProps = {
   articleId: string;
@@ -21,6 +23,7 @@ export function ThoughtArticleLayout({
 }: ThoughtArticleLayoutProps) {
   return (
     <main className="min-h-screen bg-[#120f1e] text-slate-100">
+      <JsonLd data={articleStructuredData(number)} />
       <header className="border-b border-white/10 bg-[#0b1020]/90 backdrop-blur">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-5 py-5">
           <Link

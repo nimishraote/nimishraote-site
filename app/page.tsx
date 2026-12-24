@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import { SiteShell } from "../components/site-shell";
-import { createPageMetadata } from "../lib/site-seo";
+import { createPageMetadata, HOME_TITLE, HOME_DESCRIPTION, homeStructuredData } from "../lib/site-seo";
+import { JsonLd } from "../components/json-ld";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Nimish Raote",
-  description: "Personal website and product portfolio of Nimish Raote, including Sports HQ, MoneyWise, InsightLens and You Are the COO.",
+  title: HOME_TITLE,
+  description: HOME_DESCRIPTION,
   path: "/",
 });
 
 export default function HomePage() {
-  return <SiteShell />;
+  return <><JsonLd data={homeStructuredData()} /><SiteShell /></>;
 }

@@ -1,48 +1,104 @@
 import type { Metadata } from "next";
+import { thoughts } from "./thoughts";
 
 export const SITE_NAME = "Nimish Raote";
 export const SITE_URL = "https://nimishraote.com";
+export const HOME_TITLE = "Nimish Raote | Business Leader, Strategy & Technology";
+export const HOME_DESCRIPTION = "Personal website of Nimish Raote, a business operations and strategy leader at Fanatics, formerly at TikTok, and builder of digital products. Writing on leadership, AI, technology, and travel.";
+export const AUTHOR_URL = SITE_URL + "/#about";
+export const AUTHOR_ID = SITE_URL + "/#person";
+export const LINKEDIN_URL = "https://www.linkedin.com/in/nimish-raote-1342697";
 
-export const PUBLIC_PATHS = [
-  "/",
-  "/thoughts",
-  "/thoughts/what-building-my-first-ai-app-taught-me",
-  "/thoughts/why-building-small-things-still-matters-even-for-leaders",
-  "/thoughts/the-hidden-job-of-leadership-is-looking-calmer-than-you-feel",
-  "/thoughts/treat-the-business-like-it-is-yours",
-  "/thoughts/the-world-beyond-my-own",
-] as const;
+export const PUBLIC_PATHS = ["/", "/thoughts", ...thoughts.map((thought) => thought.href)];
 
-function absoluteUrl(path: string) {
-  return path === "/" ? SITE_URL : `${SITE_URL}${path}`;
+export function absoluteUrl(path: string) {
+  return path === "/" ? SITE_URL : new URL(path, SITE_URL).href;
 }
 
 export function createPageMetadata({
-  title,
-  description,
-  path,
-  type = "website",
+  title, description, path, type = "website", images = [], datePublished, dateModified,
 }: {
-  title: string;
-  description: string;
-  path: string;
-  type?: "website" | "article";
+  title: string; description: string; path: string; type?: "website" | "article";
+  images?: string[]; datePublished?: string; dateModified?: string;
 }): Metadata {
-  const fullTitle = title === SITE_NAME ? SITE_NAME : `${title} | ${SITE_NAME}`;
+  const fullTitle = title === SITE_NAME || title.endsWith("| " + SITE_NAME) || title.startsWith(SITE_NAME + " | ") ? title : `${title} | ${SITE_NAME}`;
   const url = absoluteUrl(path);
+  const socialImages = images.length ? images.map(absoluteUrl) : undefined;
   const openGraph = type === "article"
-    ? { title: fullTitle, description, url, siteName: SITE_NAME, type: "article" as const }
-    : { title: fullTitle, description, url, siteName: SITE_NAME, type: "website" as const };
-
+    ? { title: fullTitle, description, url, siteName: SITE_NAME, type: "article" as const,
+        authors: [AUTHOR_URL], publishedTime: datePublished, modifiedTime: dateModified, images: socialImages }
+    : { title: fullTitle, description, url, siteName: SITE_NAME, type: "website" as const, images: socialImages };
   return {
     title: fullTitle,
     description,
     alternates: { canonical: url },
+    authors: [{ name: SITE_NAME, url: AUTHOR_URL }],
+    creator: SITE_NAME,
     openGraph,
     twitter: {
-      card: "summary",
+      card: socialImages ? "summary_large_image" : "summary",
       title: fullTitle,
       description,
+      images: socialImages,
     },
+    robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } },
+  };
+}
+
+export function getThought(number: string) {
+  const thought = thoughts.find((item) => item.number === number);
+  if (!thought) throw new Error("Unknown article number: " + number);
+  return thought;
+}
+
+export function createArticleMetadata(number: string): Metadata {
+  const thought = getThought(number);
+  return createPageMetadata({
+    title: thought.searchTitle, description: thought.searchDescription, path: thought.href,
+    type: "article", images: thought.images?.slice(0, 1), datePublished: thought.datePublished, dateModified: thought.dateModified,
+  });
+}
+
+export function personStructuredData() {
+  return {
+    "@type": "Person",
+    "@id": AUTHOR_ID,
+    name: SITE_NAME,
+    url: AUTHOR_URL,
+    image: absoluteUrl("/nimish.jpg"),
+    description: "Business operations and strategy leader, digital product builder and writer.",
+    worksFor: { "@type": "Organization", name: "Fanatics" },
+    sameAs: [LINKEDIN_URL],
+  };
+}
+
+export function homeStructuredData() {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "WebSite", "@id": SITE_URL + "/#website", name: SITE_NAME, url: SITE_URL, publisher: { "@id": AUTHOR_ID } },
+      { "@type": "ProfilePage", "@id": SITE_URL + "/#profile", url: SITE_URL, name: SITE_NAME, mainEntity: { "@id": AUTHOR_ID } },
+      personStructuredData(),
+    ],
+  };
+}
+
+export function articleStructuredData(number: string) {
+  const thought = getThought(number);
+  const url = absoluteUrl(thought.href);
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": url + "#article",
+    mainEntityOfPage: { "@type": "WebPage", "@id": url },
+    url,
+    headline: thought.title,
+    description: thought.searchDescription,
+    author: { "@type": "Person", "@id": AUTHOR_ID, name: SITE_NAME, url: AUTHOR_URL, sameAs: [LINKEDIN_URL] },
+    publisher: { "@type": "Person", "@id": AUTHOR_ID, name: SITE_NAME, url: AUTHOR_URL },
+    inLanguage: "en",
+    ...(thought.datePublished ? { datePublished: thought.datePublished } : {}),
+    ...(thought.dateModified ? { dateModified: thought.dateModified } : {}),
+    ...(thought.images?.length ? { image: thought.images.map(absoluteUrl) } : {}),
   };
 }

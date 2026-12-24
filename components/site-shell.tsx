@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { thoughts } from "../lib/thoughts";
 
 const secondaryApps = [
   {
@@ -22,23 +23,7 @@ const secondaryApps = [
   },
 ];
 
-const thoughtTeasers = [
-  {
-    title: "What Building My First AI App Taught Me",
-    note: "Now live.",
-    href: "/thoughts/what-building-my-first-ai-app-taught-me",
-  },
-  {
-    title: "Why Building Small Things Still Matters, Even for Leaders",
-    note: "Now live.",
-    href: "/thoughts/why-building-small-things-still-matters-even-for-leaders",
-  },
-  {
-    title: "The Hidden Job of Leadership Is Looking Calmer Than You Feel",
-    note: "Now live.",
-    href: "/thoughts/the-hidden-job-of-leadership-is-looking-calmer-than-you-feel",
-  },
-];
+const thoughtTeasers = thoughts.slice(-3).reverse();
 
 const navItems = [
   { label: "About", href: "#about", external: false },
@@ -158,7 +143,7 @@ export function SiteShell() {
                 <p>
                   I have spent most of my career helping teams take big, messy goals and turn them into
                   something that can actually run. I started at Microsoft, spent many years at Ogilvy,
-                  and now work at TikTok across business operations, strategy, and execution.
+                  and then worked at TikTok across business operations, strategy, and execution. I now work at Fanatics, focused on scaling business operations.
                 </p>
 
                 <p>
@@ -336,15 +321,15 @@ export function SiteShell() {
           </div>
 
           <div className="mt-10 grid gap-6 md:grid-cols-3">
-            {thoughtTeasers.map((item, index) => (
+            {thoughtTeasers.map((item) => (
               <Link
                 key={item.title}
                 href={item.href}
                 className="rounded-[2rem] border border-white/10 bg-gradient-to-br from-white/8 to-white/4 p-6 shadow-[0_10px_40px_rgba(0,0,0,0.20)] backdrop-blur transition hover:border-white/20 hover:bg-white/10"
               >
-                <div className="text-sm font-semibold text-rose-300">0{index + 1}</div>
+                <div className="text-sm font-semibold text-rose-300">{item.number}</div>
                 <div className="mt-3 text-xl font-bold text-white">{item.title}</div>
-                <p className="site-meta-copy mt-3 text-slate-300">{item.note}</p>
+                <p className="site-meta-copy mt-3 text-slate-300">{item.excerpt}</p>
               </Link>
             ))}
           </div>
