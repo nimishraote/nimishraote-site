@@ -6,24 +6,33 @@ const secondaryApps = [
   {
     name: "MoneyWise",
     description:
-      "A financial literacy app for young adults, built to make money feel clearer and easier to act on.",
+      "I built MoneyWise to help young adults learn about personal finance, something I wish more schools taught. It covers the basics of budgeting, saving, investing, credit and making informed financial decisions.",
     liveHref: "https://moneywise.nimishraote.com/",
   },
   {
     name: "InsightLens",
     description:
-      "An AI tool that turns charts and graphs into clear takeaways and useful follow-up questions.",
+      "I spend a lot of time reviewing data at work. I built InsightLens to explore how AI can help interpret charts and graphs, identify trends and anomalies, and suggest questions that are worth asking when reviewing data.",
     liveHref: "https://insightlens.nimishraote.com/",
   },
   {
     name: "You Are the COO",
     description:
-      "An executive simulation built around the tradeoffs and pressure of running a company.",
+      "Having spent much of my career in business leadership roles, I wanted to build a simulation that gives people a sense of what it takes to run a business. You step into the role of a COO and make decisions that require you to balance business performance, financial priorities and the needs of your team.",
     liveHref: "https://coo.nimishraote.com/",
   },
 ];
 
-const thoughtTeasers = thoughts.slice(-3).reverse();
+const homepageExcerpts: Record<string, string> = {
+  "/thoughts/the-world-beyond-my-own": "Why I enjoy travelling, what fascinates me about different cultures and how seeing more of the world has changed the way I look at my own life.",
+  "/thoughts/treat-the-business-like-it-is-yours": "As I move from TikTok to Fanatics, I look back at some of the experiences, people and lessons that have shaped the way I lead teams and run businesses.",
+  "/thoughts/the-hidden-job-of-leadership-is-looking-calmer-than-you-feel": "There are plenty of situations at work where I feel as frustrated or stressed as everyone else in the room. Over the years, I have learned how much a leader's reaction can influence the way a team deals with a difficult situation."
+};
+
+const thoughtTeasers = thoughts.slice(-3).reverse().map((thought) => ({
+  ...thought,
+  excerpt: homepageExcerpts[thought.href] ?? thought.excerpt,
+}));
 
 const navItems = [
   { label: "About", href: "#about", external: false },
@@ -43,7 +52,7 @@ export function SiteShell() {
                 Nimish Raote
               </div>
               <div className="site-meta-copy text-slate-300">
-                Operator, builder, and curious explorer
+                Business leader and technology enthusiast
               </div>
             </div>
 
@@ -85,13 +94,11 @@ export function SiteShell() {
             </div>
 
             <h1 className="max-w-4xl text-4xl font-bold tracking-tight text-white sm:text-5xl md:text-6xl">
-              A place for what I build, explore, and write about.
+              Things I build and things I think about.
             </h1>
 
             <p className="site-page-lede mt-6 max-w-3xl text-slate-300">
-              I spend a lot of my time building teams and helping run large, multi-billion-dollar
-              businesses. Outside of that, I like building products, exploring ideas, and sharing what I am
-              learning along the way.
+              Most of my career has been focused on building teams and running large businesses. Outside of work, I enjoy experimenting with technology, building my own apps and writing about things that interest me.
             </p>
 
             <div className="mt-8 flex flex-wrap gap-3">
@@ -141,23 +148,15 @@ export function SiteShell() {
 
               <div className="site-body-copy mt-6 space-y-5 text-slate-300">
                 <p>
-                  I have spent most of my career helping teams take big, messy goals and turn them into
-                  something that can actually run. I started at Microsoft, spent many years at Ogilvy,
-                  and then worked at TikTok across business operations, strategy, and execution. I now work at Fanatics, focused on scaling business operations.
+                  I started my career at Microsoft, spent many years at Ogilvy and then worked at TikTok. I now work at Fanatics. Over the years, I have led global and regional teams, helped run multi-billion-dollar businesses and worked across strategy, sales, technology and business operations. Much of what I do involves scaling businesses, driving growth and making large, complex organizations operate more effectively.
                 </p>
 
                 <p>
-                  This site is mostly a place for things I am building and thinking about. Some are work
-                  related. Some are personal. Some are just experiments because I wanted to see if I could
-                  make them.
+                  Having started my career in technology, I have always enjoyed figuring out how things work. As my career evolved, I spent less time building technology myself. AI has given me an opportunity to get back to doing some of that. Most of the apps on this site came from a personal need or an idea that I wanted to try out. I have had a lot of fun building them and learning along the way.
                 </p>
 
                 <p>
-                  I grew up in India and now live in Hoboken with my wife, daughter, and our cat Theo,
-                  who very much has his own personality. Outside of work, I enjoy mobile games, Xbox,
-                  travel, and getting a feel for different cultures, places, and rhythms of life. A lot
-                  of what inspires me comes from that blend of curiosity, systems thinking, and the small
-                  details of everyday life.
+                  I grew up in India and now live in Hoboken with my wife, daughter and our cat Theo, who very much has his own personality. Outside of work, I enjoy playing video games and travelling with my family. I am particularly fascinated by architecture, history and how people live in different parts of the world. I also enjoy visiting art galleries, trying local food and driving through the countryside when we travel.
                 </p>
               </div>
             </div>
@@ -179,7 +178,7 @@ export function SiteShell() {
               Things I have built
             </h2>
             <p className="site-section-lede mt-5 text-slate-300">
-              A mix of useful products and experiments I built because I wanted to learn by making them real.
+              These are some of the apps I have built in my spare time. Feel free to try them out. I would love to hear what you think.
             </p>
           </div>
 
@@ -203,7 +202,7 @@ export function SiteShell() {
                   </div>
                   <h3 className="mt-5 text-5xl font-bold tracking-tight text-white">Sports HQ</h3>
                   <p className="site-card-copy mt-5 text-slate-200">
-                    A personal sports hub for live scores, schedules, standings, news, scorecards, and AI-powered context.
+                    I wanted one place where I could follow my favorite sports, teams and players without having to use multiple apps. Sports HQ brings together live scores, news, schedules, standings, AI insights and interactive sports games.
                   </p>
                   <a
                     href="https://sports.nimishraote.com/"
@@ -228,7 +227,7 @@ export function SiteShell() {
               </div>
               <h3 className="mt-4 text-3xl font-bold text-white">Sports HQ</h3>
               <p className="site-card-copy mt-3 text-slate-300">
-                A personal sports hub for live scores, schedules, standings, news, scorecards, and AI-powered context.
+                I wanted one place where I could follow my favorite sports, teams and players without having to use multiple apps. Sports HQ brings together live scores, news, schedules, standings, AI insights and interactive sports games.
               </p>
               <a
                 href="https://sports.nimishraote.com/"
@@ -302,11 +301,10 @@ export function SiteShell() {
                 Thoughts
               </div>
               <h2 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-                Notes and reflections from building, learning, and staying curious.
+                Some of my thoughts and experiences
               </h2>
               <p className="site-section-lede mt-5 text-slate-300">
-                A few thoughts are starting to take shape. This section will slowly grow into a place for
-                writing about products, technology, work, and whatever else I find worth exploring.
+                I enjoy writing about things I have experienced, things I have learned at work and topics that I find interesting. I hope to keep adding to this collection over time.
               </p>
             </div>
 
