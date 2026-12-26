@@ -6,55 +6,30 @@ export default function ArticleTwoPage() {
       articleId="article-02"
       number="02"
       title="Why Building Small Things Still Matters, Even for Leaders"
-      intro="As leaders get more senior, it is natural to spend less time making things directly. The work shifts toward strategy, decisions, alignment, team building, and scale. That is part of leadership. But something important can get lost when leaders move too far away from building. Making small things keeps judgment sharp. It reconnects strategy with reality. And in many cases, it makes leadership stronger, not smaller."
+      intro="As leaders get more senior, it is natural to spend less time building things themselves. The focus shifts towards strategy, decision-making, alignment, building teams and scaling businesses. That is part of leadership. But I think something important can get lost when leaders move too far away from the actual work. Building even small things can help us become better leaders by keeping our thinking and decisions grounded in reality."
     >
       <p>
-        Good leadership starts with curiosity. Asking more questions and talking less creates space
-        to understand what is really happening, where the friction is, and what matters most. But
-        curiosity alone is not enough. Leadership also requires decisiveness. At some point, someone
-        has to create clarity, make the call, and help people move. The balance matters. Stay open
-        long enough to understand the problem well, then be clear enough to move the team forward.
+        Good leadership starts with curiosity. I believe in asking more questions and talking less. It helps you understand what is really happening, where the challenges are and what matters most. At the same time, leadership requires decisiveness. There comes a point when you have to make a call and move the team forward. Knowing when to keep asking questions and when to make a decision is an important balance to strike.
       </p>
 
       <p>
-        Another important part of leadership is not becoming too attached to your own ideas. With
-        experience, it becomes easy to assume you already know the answer. But strong leadership is
-        not about ego or proving a point. It is about getting to the best answer, wherever it comes
-        from. That requires real humility and a genuine openness to other people’s thinking. It also
-        works best in an environment where people feel respected, heard, and safe enough to speak
-        honestly. At the end of the day, work is still about people. The strongest teams are usually
-        not the loudest or the most argumentative. They are the ones where good ideas can surface
-        without unnecessary tension, and where people can challenge each other without losing
-        kindness.
+        Another important part of leadership is not becoming too attached to your own ideas. With experience, it becomes easy to assume you already know the answer. But the objective should always be to arrive at the best answer, irrespective of whose idea it is. That requires humility and a genuine openness to other people's thinking. It also requires an environment where people feel respected and comfortable expressing their views. At the end of the day, work is still about people. Some of the best teams are those where people can openly challenge each other's thinking without losing respect or kindness in the process.
       </p>
 
       <p>
-        That is also why diverse thinking matters so much. Strong leadership is not just about
-        having strong ideas personally. It is also about knowing who is in the room, understanding
-        what different people bring, and creating the conditions for those strengths to come together
-        in a useful way. Some people bring structure. Some bring creativity. Some see risk early.
-        Some see possibilities others miss. A big part of leadership is knowing how to bring those
-        different strengths together and channel them toward something meaningful.
+        That is also why I value diversity of thinking so much. A big part of leadership is understanding the people on your team, recognizing their individual strengths and knowing how to bring those strengths together. Some people are particularly good at bringing structure to a problem, while others bring creativity, see risks early or spot opportunities that others may have missed. The ability to bring these different perspectives together is an important part of being a good leader.
       </p>
 
       <p>
-        This is one reason building small things still matters. Building has a way of keeping all of
-        this honest. It reminds you very quickly that ideas are easy and execution is humbling. It
-        forces clarity. It exposes tradeoffs. It makes feedback real. It shows, in a very practical
-        way, that the first idea is not always the best one and that progress often comes through
-        iteration, openness, and learning.
+        This is one reason I believe building small things still matters. When you try to build something yourself, you are quickly reminded that coming up with an idea is often the easy part. Executing it can be a humbling experience. It forces you to think more clearly, make tradeoffs and deal with immediate feedback. You realize that your first idea is not necessarily your best one and that getting to a better outcome often requires several iterations, an open mind and a willingness to learn.
       </p>
 
       <p>
-        That closeness to the work is healthy for leaders. It sharpens judgment. It keeps humility
-        alive. It makes strategy more practical. And it helps leadership stay grounded instead of
-        becoming too abstract or distant.
+        I think that closeness to the work is healthy for leaders. It helps improve judgment, keeps us humble and makes our approach to strategy more practical. It also helps us appreciate the challenges our teams face and prevents us from becoming too removed from the realities of execution.
       </p>
 
       <p>
-        Leadership is not only about setting direction from above. It is also about staying close
-        enough to the work to understand what is changing, what is hard, and what is possible.
-        Building small things is one way to do that. It keeps leadership real.
+        Leadership is not just about setting direction. It is also about staying close enough to the work to understand what is changing, what is difficult and what is possible. Building something yourself, however small, is one way of retaining that perspective and staying grounded as a leader.
       </p>
     </ThoughtArticleLayout>
   );
