@@ -6,78 +6,42 @@ export default function ArticleOnePage() {
       articleId="article-01"
       number="01"
       title="What Building My First AI App Taught Me"
-      intro="The world is changing very fast right now. AI is starting to reshape how people work, create, solve problems, and build businesses. I wanted to understand that shift in a real way, not just by using tools casually, but by building something myself."
+      intro="With everything happening in AI, I wanted to understand firsthand how much the technology had evolved and what I could actually do with it. I had been using AI quite extensively, both at work and in my personal life, but I was curious to see if I could build an app from scratch and make it available for others to use. Could I really do that without a team of designers and engineers?"
     >
       <p>
-        Throughout my career, I have often been drawn to moments where something needed to be built
-        from scratch. Not just managed once it existed, but shaped early, when there was still
-        ambiguity and when the right systems, structure, and direction had to be created.
+        One of the things I have always enjoyed throughout my career is building something from scratch. At Ogilvy, I had the opportunity to help lead the development and launch of TimeWarnerCable.com, the first major technology project of that scale for the agency. What made it particularly interesting was that we were building a complex technology platform within an organization whose core business was advertising. There was a lot we had to figure out as we went along.
       </p>
 
       <p>
-        At TikTok, I had the chance to help build the operating foundations at a time when the
-        business was still scaling quickly and many things were still taking shape. What always
-        interested me most was not process for its own sake. It was how to design an operating model
-        that could support growth, bring clarity to complexity, and help teams move with more focus
-        and confidence. For me, that kind of work has always been strategic. It is about seeing what
-        needs to exist before it fully exists, then helping build it in a way that can scale.
+        Years later at TikTok, I found myself in a very different industry but in a somewhat similar situation. The business was growing rapidly across the world, and much of my role involved building teams, systems and an operating model that could support that growth. What I enjoyed most about both experiences was that there was no established playbook. We had to figure out a lot of it ourselves.
       </p>
 
       <p>
-        I saw something similar earlier in my career at Ogilvy, when I helped lead and launch the
-        first major tech project at an advertising agency that had never launched something of that
-        scale before. The project was TimeWarnerCable.com, which was later taken over by Charter
-        Communications. It was a high-scale and high-visibility program, and it required real depth
-        in technology, product thinking, and execution. That experience stayed with me because it
-        showed me that complex systems can be built successfully even in places not known for
-        engineering, if the right leadership, structure, and learning mindset are in place.
+        Building an app on my own was obviously a very different undertaking, but it appealed to me for much the same reason.
       </p>
 
       <p>
-        That same instinct came back to me with AI. I realized that if I truly wanted to understand
-        where this world is going, it was not enough to only prompt models or experiment casually. I
-        wanted to build a real product from scratch. Something simple, public-facing, and useful.
-        That is what led me to build InsightLens.
+        I decided to start with a problem that I could relate to. I spend a considerable amount of time reviewing data and business performance at work. I was curious to see how well AI could interpret a chart, identify something unusual in the data and suggest questions that someone reviewing the data should be asking. That is how InsightLens came about.
       </p>
 
       <p>
-        What surprised me most was how energizing the process felt. In building it, old technical
-        muscles started waking up again. Earlier in my career, I had worked much closer to
-        technology and code. Over time, as my roles became more centered on business leadership,
-        scale, and strategy, that layer became quieter. It never disappeared, but it definitely went
-        dormant. This project brought it back to life.
+        Having started my career in technology, I was familiar with some of the underlying concepts. However, it had been years since I had been this involved in building a technology product. I now had to figure out how to manage code in GitHub, deploy the app using Vercel, integrate Supabase and connect it all to the OpenAI platform. Each time I figured something out, there seemed to be something else I needed to learn.
       </p>
 
       <p>
-        I had to think through the architecture from the ground up. How the front end would work.
-        How the app would be deployed. How the code would be managed in GitHub. How Vercel,
-        Supabase, and the OpenAI platform would connect to each other. How information would move
-        through the system, from user input to model response to app output. How to make the product
-        simple on the surface while keeping the structure underneath clean and reliable. It was not
-        about building something huge. It was about building something real and learning by doing.
+        One of my biggest learnings was that while AI can write a considerable amount of code for you, building a working product is a different matter. You still need to think through the architecture, understand how the various systems interact, make decisions about the user experience and figure out what has gone wrong when something does not work. Having a technology background certainly helped me, even if the technologies I was working with were quite different from the ones I had worked with earlier in my career.
       </p>
 
       <p>
-        That process reminded me of something important. A lot of growth comes from stepping back
-        into spaces where you are no longer fully fluent, but willing to learn again. It made me
-        feel lively, stretched, and honestly more playful than I have felt in a while. There was
-        something deeply satisfying about moving from idea to working product, and seeing that what
-        looked intimidating at first became manageable once I committed to it step by step.
+        What surprised me more than anything was how much fun I was having. There is something very satisfying about working through a problem that you cannot initially figure out and eventually getting it to work. As my career evolved, I spent more time leading teams that built things and less time building things myself. I had forgotten how much I enjoyed that part of my earlier career.
       </p>
 
       <p>
-        This project is small in the grand scheme of things, but it meant a lot to me. It reminded
-        me that I do not have to choose between strategic leadership and building. The two can feed
-        each other. In many ways, the same mindset that helps build organizations and operating
-        systems can also help build products.
+        It also gave me a different perspective on what is becoming possible with AI. Think about how much time, money and technical expertise it would have taken an individual to build and launch even a relatively simple app a few years ago. The fact that I could do this in my spare time was quite remarkable to me.
       </p>
 
       <p>
-        More than anything, this feels like a beginning. Building this first app has inspired me to
-        do much more in this space. Not because I want to suddenly become something I am not, but
-        because I can feel how important this shift is, and I want to engage with it in a real way.
-        I want to keep learning, keep building, and keep exploring what becomes possible when
-        strategy, technology, and curiosity come together.
+        I came into this wanting to learn more about AI and ended up rediscovering something I had always enjoyed doing. I am already thinking about a few other apps I would like to build. Whether anyone ends up using them or not, I suspect I will have just as much fun building them.
       </p>
     </ThoughtArticleLayout>
   );
