@@ -4,6 +4,14 @@ import { thoughts } from "../../lib/thoughts";
 import { thoughtsStructuredData } from "../../lib/site-seo";
 import { JsonLd } from "../../components/json-ld";
 
+const landingExcerpts: Record<string, string> = {
+  "/thoughts/what-building-my-first-ai-app-taught-me": "I wanted to see if I could build and launch an app myself using AI. Here is what I learned about the technology, the process and my own ability to build things again.",
+  "/thoughts/why-building-small-things-still-matters-even-for-leaders": "As we become more senior in our careers, we tend to get further away from the actual work. I share why I think it is important for leaders to occasionally get into the details and experience firsthand what it takes to get things done.",
+  "/thoughts/the-world-beyond-my-own": "Why I enjoy travelling, what fascinates me about different cultures and how seeing more of the world has changed the way I look at my own life.",
+  "/thoughts/treat-the-business-like-it-is-yours": "As I move from TikTok to Fanatics, I look back at some of the experiences, people and lessons that have shaped the way I lead teams and run businesses.",
+  "/thoughts/the-hidden-job-of-leadership-is-looking-calmer-than-you-feel": "There are plenty of situations at work where I feel as frustrated or stressed as everyone else in the room. Over the years, I have learned how much a leader's reaction can influence the way a team deals with a difficult situation."
+};
+
 export default function ThoughtsPage() {
   return (
     <main className="min-h-screen bg-[#120f1e] text-slate-100">
@@ -33,11 +41,10 @@ export default function ThoughtsPage() {
               Thoughts
             </div>
             <h1 className="mt-5 text-4xl font-bold tracking-tight text-white sm:text-5xl">
-              Notes on leadership, building, work, and curiosity.
+              Some of my thoughts and experiences
             </h1>
             <p className="site-page-lede mt-6 max-w-3xl text-slate-300">
-              A growing archive of writing on products, leadership, technology, and the parts of work
-              that are harder to say in meetings.
+              I write about my experiences at work, my interest in technology, my travels and occasionally other topics that get me thinking.
             </p>
           </div>
         </div>
@@ -64,7 +71,7 @@ export default function ThoughtsPage() {
                         {thought.title}
                       </h2>
                       <p className="site-card-copy mt-3 max-w-3xl text-slate-300">
-                        {thought.excerpt}
+                        {landingExcerpts[thought.href] ?? thought.excerpt}
                       </p>
                       <div className="mt-4 text-sm font-semibold text-amber-300">
                         Read article
