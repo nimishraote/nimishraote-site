@@ -156,7 +156,7 @@ export function SiteShell() {
                 </p>
 
                 <p>
-                  I grew up in India and now live in Hoboken with my wife, daughter and our cat Theo, who very much has his own personality. Outside of work, I enjoy playing video games and travelling with my family. I am particularly fascinated by architecture, history and how people live in different parts of the world. I also enjoy visiting art galleries, trying local food and driving through the countryside when we travel.
+                  Outside of work and technology, one of the things I enjoy most is travelling with my family. I have always been fascinated by architecture, history and how people live in different parts of the world. I enjoy visiting art galleries, experiencing local food and exploring the countryside when we travel. I grew up in India and now call Hoboken home, where I live with my wife, daughter and our cat Theo, who very much has his own personality. I also enjoy a good video game when I get some time to myself.
                 </p>
               </div>
             </div>
