@@ -189,16 +189,18 @@ export function SiteShell() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Open Sports HQ"
-                className="group relative block aspect-[16/10] overflow-hidden border-b border-white/10 bg-[#07111f]"
+                className="group mx-4 mt-4 block sm:mx-5 sm:mt-5"
               >
+                <div className="relative aspect-[16/10] overflow-hidden rounded-[3px] bg-[#0b1020] ring-1 ring-white/10">
                 <Image
                   src="/images/sports-hq-home.jpg"
-                  alt="Sports HQ live homepage with its sports navigation and content"
+                  alt="Sports HQ application with its league standings and sports navigation"
                   width={1440}
                   height={900}
                   sizes="(min-width: 1024px) 540px, 100vw"
                   className="absolute inset-0 h-full w-full object-contain object-center transition group-hover:opacity-95"
                 />
+                </div>
               </a>
               <div className="flex flex-1 flex-col items-start p-6 sm:p-7">
                 <div className="flex flex-wrap gap-2">
@@ -233,16 +235,18 @@ export function SiteShell() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Explore Rabbit Holes"
-                className="group relative block aspect-[16/10] overflow-hidden border-b border-white/10 bg-[#eee8dc]"
+                className="group mx-4 mt-4 block sm:mx-5 sm:mt-5"
               >
+                <div className="relative aspect-[16/10] overflow-hidden rounded-[3px] bg-[#0b1020] ring-1 ring-white/10">
                 <Image
                   src="/images/rabbit-holes-discover.jpg"
-                  alt="Rabbit Holes Discover page with navigation and current trending articles"
+                  alt="Rabbit Holes Discover page with a selection of articles across subjects"
                   width={1440}
                   height={900}
                   sizes="(min-width: 1024px) 540px, 100vw"
                   className="absolute inset-0 h-full w-full object-contain object-center transition group-hover:opacity-95"
                 />
+                </div>
               </a>
               <div className="flex flex-1 flex-col items-start p-6 sm:p-7">
                 <div className="flex flex-wrap gap-2">
