@@ -286,25 +286,27 @@ export function SiteShell() {
                   href={app.liveHref}
                   target="_blank"
                   rel="noreferrer"
-                  className="group relative block aspect-[16/10] overflow-hidden border-b border-white/10 bg-slate-950"
+                  className="group mx-4 mt-4 block sm:mx-5 sm:mt-5"
                   aria-label={`Open ${app.name}`}
                 >
-                  <iframe
-                    src={app.liveHref}
-                    title={`${app.name} app preview`}
-                    loading="lazy"
-                    tabIndex={-1}
-                    aria-hidden="true"
-                    sandbox="allow-scripts allow-same-origin"
-                    className="pointer-events-none absolute left-0 top-0 border-0"
-                    style={{
-                      width: "300%",
-                      height: "300%",
-                      transform: "scale(0.333333)",
-                      transformOrigin: "top left",
-                    }}
-                  />
-                  <div className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-white/5 transition group-hover:bg-white/[0.02]" />
+                  <div className="relative aspect-[16/10] overflow-hidden rounded-[3px] bg-[#0b1020] ring-1 ring-white/10">
+                    <iframe
+                      src={app.liveHref}
+                      title={`${app.name} app preview`}
+                      loading="lazy"
+                      tabIndex={-1}
+                      aria-hidden="true"
+                      sandbox="allow-scripts allow-same-origin"
+                      className="pointer-events-none absolute left-0 top-0 border-0"
+                      style={{
+                        width: "300%",
+                        height: "300%",
+                        transform: "scale(0.333333)",
+                        transformOrigin: "top left",
+                      }}
+                    />
+                    <div className="pointer-events-none absolute inset-0 transition group-hover:bg-white/[0.02]" />
+                  </div>
                 </a>
 
                 <div className="p-5">
