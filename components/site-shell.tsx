@@ -29,7 +29,7 @@ const homepageExcerpts: Record<string, string> = {
   "/thoughts/the-hidden-job-of-leadership-is-looking-calmer-than-you-feel": "There are plenty of situations at work where I feel as frustrated or stressed as everyone else in the room. Over the years, I have learned how much a leader's reaction can influence the way a team deals with a difficult situation."
 };
 
-const thoughtTeasers = thoughts.slice(-3).reverse().map((thought) => ({
+const thoughtTeasers = thoughts.slice(-3).map((thought) => ({
   ...thought,
   excerpt: homepageExcerpts[thought.href] ?? thought.excerpt,
 }));
