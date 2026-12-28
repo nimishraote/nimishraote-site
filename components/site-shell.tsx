@@ -191,10 +191,13 @@ export function SiteShell() {
                 aria-label="Open Sports HQ"
                 className="group relative block aspect-[16/10] overflow-hidden border-b border-white/10 bg-[#07111f]"
               >
-                <img
-                  src="https://sports.nimishraote.com/option1-athletes-hero.webp"
-                  alt="Sports HQ athletes hero"
-                  className="absolute inset-0 h-full w-full object-cover object-center transition group-hover:opacity-95"
+                <Image
+                  src="/images/sports-hq-home.jpg"
+                  alt="Sports HQ live homepage with its sports navigation and content"
+                  width={1440}
+                  height={900}
+                  sizes="(min-width: 1024px) 540px, 100vw"
+                  className="absolute inset-0 h-full w-full object-contain object-center transition group-hover:opacity-95"
                 />
               </a>
               <div className="flex flex-1 flex-col items-start p-6 sm:p-7">
@@ -207,6 +210,7 @@ export function SiteShell() {
                   </span>
                 </div>
                 <h3 className="mt-4 text-3xl font-bold tracking-tight text-white">Sports HQ</h3>
+                <p className="site-meta-copy mt-1 text-slate-200">Your sports. One place.</p>
                 <p className="site-card-copy mt-3 text-slate-300">
                   I wanted one place where I could follow my favorite sports, teams and players without having to use multiple apps. Sports HQ brings together live scores, news, schedules, standings, AI insights and interactive sports games.
                 </p>
@@ -236,8 +240,8 @@ export function SiteShell() {
                   alt="Rabbit Holes Discover page with navigation and current trending articles"
                   width={1440}
                   height={900}
-                  sizes="(min-width: 1024px) 540px, (min-width: 640px) 100vw, 100vw"
-                  className="absolute inset-0 h-full w-full object-cover object-center transition group-hover:opacity-95"
+                  sizes="(min-width: 1024px) 540px, 100vw"
+                  className="absolute inset-0 h-full w-full object-contain object-center transition group-hover:opacity-95"
                 />
               </a>
               <div className="flex flex-1 flex-col items-start p-6 sm:p-7">
@@ -252,10 +256,7 @@ export function SiteShell() {
                 <h3 className="mt-4 text-3xl font-bold tracking-tight text-white">Rabbit Holes</h3>
                 <p className="site-meta-copy mt-1 text-slate-200">Follow your curiosity.</p>
                 <p className="site-card-copy mt-3 text-slate-300">
-                  One thing I look up often leads me to five others. That is where the idea for Rabbit Holes came from. Explore the top trending Google searches in the US and around the world, discover the stories behind them and go deeper through articles, books, documentaries and podcasts.
-                </p>
-                <p className="site-card-copy mt-3 text-slate-300">
-                  I hope you discover something interesting every time you visit.
+                  One thing I look up often leads me to five others. Rabbit Holes explores trending Google searches in the US and around the world, explaining the stories behind them and recommending books, documentaries and podcasts.
                 </p>
                 <div className="mt-auto pt-6">
                   <a
