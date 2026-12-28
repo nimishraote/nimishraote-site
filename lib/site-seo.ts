@@ -78,6 +78,7 @@ export function homeStructuredData() {
     "@graph": [
       { "@type": "WebSite", "@id": SITE_URL + "/#website", name: SITE_NAME, url: SITE_URL, publisher: { "@id": AUTHOR_ID } },
       { "@type": "ProfilePage", "@id": SITE_URL + "/#profile", url: SITE_URL, name: SITE_NAME, mainEntity: { "@id": AUTHOR_ID } },
+      { "@type": "WebSite", "@id": "https://rabbitholes.nimishraote.com/#website", name: "Rabbit Holes", url: "https://rabbitholes.nimishraote.com/", description: "Explore trending Google searches in the US and around the world through articles and curated learning resources.", creator: { "@id": AUTHOR_ID } },
       personStructuredData(),
     ],
   };

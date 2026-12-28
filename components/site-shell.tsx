@@ -182,62 +182,93 @@ export function SiteShell() {
             </p>
           </div>
 
-          <div className="mt-10 overflow-hidden rounded-[2rem] border border-white/10 bg-[#07111f] shadow-[0_18px_70px_rgba(0,0,0,0.30)]">
-            <div className="relative aspect-[2.65/1] min-h-[250px] bg-[#07111f] lg:min-h-[430px]">
-              <img
-                src="https://sports.nimishraote.com/option1-athletes-hero.webp"
-                alt="Sports HQ athletes hero"
-                className="absolute inset-0 h-full w-full object-cover object-center"
-              />
-              <div className="absolute inset-0 hidden bg-gradient-to-r from-[#07111f] via-[#07111f]/90 to-transparent lg:block" />
-              <div className="absolute inset-0 hidden items-center p-10 lg:flex">
-                <div className="max-w-[470px]">
-                  <div className="flex flex-wrap gap-2">
-                    <span className="rounded-full border border-sky-300/30 bg-sky-300/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-sky-200">
-                      Flagship project
-                    </span>
-                    <span className="rounded-full border border-emerald-300/25 bg-emerald-300/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-emerald-200">
-                      Live
-                    </span>
-                  </div>
-                  <h3 className="mt-5 text-5xl font-bold tracking-tight text-white">Sports HQ</h3>
-                  <p className="site-card-copy mt-5 text-slate-200">
-                    I wanted one place where I could follow my favorite sports, teams and players without having to use multiple apps. Sports HQ brings together live scores, news, schedules, standings, AI insights and interactive sports games.
-                  </p>
+          <div className="mt-10 grid gap-6 lg:grid-cols-2 lg:items-stretch">
+            <article className="flex min-w-0 flex-col overflow-hidden rounded-[2rem] border border-white/10 bg-[#07111f] shadow-[0_18px_70px_rgba(0,0,0,0.30)]">
+              <a
+                href="https://sports.nimishraote.com/"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Open Sports HQ"
+                className="group relative block aspect-[16/10] overflow-hidden border-b border-white/10 bg-[#07111f]"
+              >
+                <img
+                  src="https://sports.nimishraote.com/option1-athletes-hero.webp"
+                  alt="Sports HQ athletes hero"
+                  className="absolute inset-0 h-full w-full object-cover object-center transition group-hover:opacity-95"
+                />
+              </a>
+              <div className="flex flex-1 flex-col items-start p-6 sm:p-7">
+                <div className="flex flex-wrap gap-2">
+                  <span className="rounded-full border border-sky-300/30 bg-sky-300/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-sky-200">
+                    Flagship project
+                  </span>
+                  <span className="rounded-full border border-emerald-300/25 bg-emerald-300/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-emerald-200">
+                    Live
+                  </span>
+                </div>
+                <h3 className="mt-4 text-3xl font-bold tracking-tight text-white">Sports HQ</h3>
+                <p className="site-card-copy mt-3 text-slate-300">
+                  I wanted one place where I could follow my favorite sports, teams and players without having to use multiple apps. Sports HQ brings together live scores, news, schedules, standings, AI insights and interactive sports games.
+                </p>
+                <div className="mt-auto pt-6">
                   <a
                     href="https://sports.nimishraote.com/"
                     target="_blank"
                     rel="noreferrer"
-                    className="mt-7 inline-flex rounded-full bg-white px-5 py-3 text-sm font-semibold text-slate-900 transition hover:bg-slate-100"
+                    className="inline-flex rounded-full bg-white px-5 py-3 text-sm font-semibold text-slate-900 transition hover:bg-slate-100"
                   >
                     Open Sports HQ
                   </a>
                 </div>
               </div>
-            </div>
+            </article>
 
-            <div className="border-t border-white/10 p-6 lg:hidden">
-              <div className="flex flex-wrap gap-2">
-                <span className="rounded-full border border-sky-300/30 bg-sky-300/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-sky-200">
-                  Flagship project
-                </span>
-                <span className="rounded-full border border-emerald-300/25 bg-emerald-300/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-emerald-200">
-                  Live
-                </span>
-              </div>
-              <h3 className="mt-4 text-3xl font-bold text-white">Sports HQ</h3>
-              <p className="site-card-copy mt-3 text-slate-300">
-                I wanted one place where I could follow my favorite sports, teams and players without having to use multiple apps. Sports HQ brings together live scores, news, schedules, standings, AI insights and interactive sports games.
-              </p>
+            <article className="flex min-w-0 flex-col overflow-hidden rounded-[2rem] border border-white/10 bg-[#07111f] shadow-[0_18px_70px_rgba(0,0,0,0.30)]">
               <a
-                href="https://sports.nimishraote.com/"
+                href="https://rabbitholes.nimishraote.com/"
                 target="_blank"
                 rel="noreferrer"
-                className="mt-5 inline-flex rounded-full bg-white px-4 py-2.5 text-sm font-semibold text-slate-900"
+                aria-label="Explore Rabbit Holes"
+                className="group relative block aspect-[16/10] overflow-hidden border-b border-white/10 bg-[#eee8dc]"
               >
-                Open Sports HQ
+                <Image
+                  src="/images/rabbit-holes-discover.jpg"
+                  alt="Rabbit Holes Discover page with navigation and current trending articles"
+                  width={1440}
+                  height={900}
+                  sizes="(min-width: 1024px) 540px, (min-width: 640px) 100vw, 100vw"
+                  className="absolute inset-0 h-full w-full object-cover object-center transition group-hover:opacity-95"
+                />
               </a>
-            </div>
+              <div className="flex flex-1 flex-col items-start p-6 sm:p-7">
+                <div className="flex flex-wrap gap-2">
+                  <span className="rounded-full border border-sky-300/30 bg-sky-300/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-sky-200">
+                    Flagship project
+                  </span>
+                  <span className="rounded-full border border-emerald-300/25 bg-emerald-300/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-emerald-200">
+                    Live
+                  </span>
+                </div>
+                <h3 className="mt-4 text-3xl font-bold tracking-tight text-white">Rabbit Holes</h3>
+                <p className="site-meta-copy mt-1 text-slate-200">Follow your curiosity.</p>
+                <p className="site-card-copy mt-3 text-slate-300">
+                  One thing I look up often leads me to five others. That is where the idea for Rabbit Holes came from. Explore the top trending Google searches in the US and around the world, discover the stories behind them and go deeper through articles, books, documentaries and podcasts.
+                </p>
+                <p className="site-card-copy mt-3 text-slate-300">
+                  I hope you discover something interesting every time you visit.
+                </p>
+                <div className="mt-auto pt-6">
+                  <a
+                    href="https://rabbitholes.nimishraote.com/"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex rounded-full bg-white px-5 py-3 text-sm font-semibold text-slate-900 transition hover:bg-slate-100"
+                  >
+                    Explore Rabbit Holes
+                  </a>
+                </div>
+              </div>
+            </article>
           </div>
 
           <div className="mt-6 grid gap-5 md:grid-cols-3">
