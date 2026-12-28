@@ -56,4 +56,13 @@ export const thoughts: Thought[] = [
     datePublished: "2026-12-23",
     images: ["/images/thoughts/the-world-beyond-my-own/cover.webp","/images/thoughts/the-world-beyond-my-own/china.webp","/images/thoughts/the-world-beyond-my-own/milan.webp","/images/thoughts/the-world-beyond-my-own/cordoba.webp","/images/thoughts/the-world-beyond-my-own/mandu.webp","/images/thoughts/the-world-beyond-my-own/morocco.webp","/images/thoughts/the-world-beyond-my-own/village.webp","/images/thoughts/the-world-beyond-my-own/iceland.webp","/images/thoughts/the-world-beyond-my-own/night.webp","/images/thoughts/the-world-beyond-my-own/japan.webp","/images/thoughts/the-world-beyond-my-own/boat.webp"],
   },
+  {
+    number: "06",
+    title: "How I Approach Problems",
+    excerpt: "A personal reflection on how I make sense of problems, the limitations of my approach and what we can learn by understanding how we think.",
+    href: "/thoughts/how-i-approach-problems",
+    searchTitle: "How I Approach Problems: Understanding How We Think",
+    searchDescription: "Nimish Raote reflects on understanding root causes, connecting the pieces of complex problems, execution, and recognizing our own strengths and blind spots.",
+    datePublished: "2026-12-28",
+  },
 ];
