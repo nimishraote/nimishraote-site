@@ -280,7 +280,7 @@ export function SiteShell() {
             {secondaryApps.map((app) => (
               <article
                 key={app.name}
-                className="overflow-hidden rounded-[1.5rem] border border-white/10 bg-[#171222] shadow-[0_10px_30px_rgba(0,0,0,0.18)]"
+                className="flex min-w-0 flex-col overflow-hidden rounded-[1.5rem] border border-white/10 bg-[#171222] shadow-[0_10px_30px_rgba(0,0,0,0.18)]"
               >
                 <a
                   href={app.liveHref}
@@ -309,14 +309,14 @@ export function SiteShell() {
                   </div>
                 </a>
 
-                <div className="p-5">
+                <div className="flex flex-1 flex-col p-5">
                   <h3 className="text-xl font-bold text-white">{app.name}</h3>
                   <p className="site-card-copy mt-2 text-slate-300">{app.description}</p>
                   <a
                     href={app.liveHref}
                     target="_blank"
                     rel="noreferrer"
-                    className="mt-4 inline-flex text-sm font-semibold text-sky-200 transition hover:text-white"
+                    className="mt-auto inline-flex self-start pt-4 text-sm font-semibold text-sky-200 transition hover:text-white"
                   >
                     Open app →
                   </a>
