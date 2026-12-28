@@ -6,19 +6,19 @@ const secondaryApps = [
   {
     name: "MoneyWise",
     description:
-      "I built MoneyWise to help young adults learn about personal finance, something I wish more schools taught. It covers the basics of budgeting, saving, investing, credit and making informed financial decisions.",
+      "I built MoneyWise to help young adults learn about personal finance, something I wish more schools taught. It explains budgeting, saving, investing and credit in simple language and helps them make more informed financial decisions.",
     liveHref: "https://moneywise.nimishraote.com/",
   },
   {
     name: "InsightLens",
     description:
-      "I spend a lot of time reviewing data at work. I built InsightLens to explore how AI can help interpret charts and graphs, identify trends and anomalies, and suggest questions that are worth asking when reviewing data.",
+      "InsightLens was the first app I built. I wanted to see how AI could help with something I do regularly at work: reviewing data. It interprets charts and graphs, identifies trends and anomalies, and suggests questions worth asking.",
     liveHref: "https://insightlens.nimishraote.com/",
   },
   {
     name: "You Are the COO",
     description:
-      "Having spent much of my career in business leadership roles, I wanted to build a simulation that gives people a sense of what it takes to run a business. You step into the role of a COO and make decisions that require you to balance business performance, financial priorities and the needs of your team.",
+      "I built this simulation to give people a sense of what it takes to run a business. You step into the role of a COO and make decisions that require you to balance business performance, financial priorities and the needs of your team.",
     liveHref: "https://coo.nimishraote.com/",
   },
 ];
