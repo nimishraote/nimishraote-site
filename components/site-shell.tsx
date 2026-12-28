@@ -182,7 +182,7 @@ export function SiteShell() {
             </p>
           </div>
 
-          <div className="mt-10 grid gap-6 lg:grid-cols-2 lg:items-stretch">
+          <div className="mt-10 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-stretch">
             <article className="flex min-w-0 flex-col overflow-hidden rounded-[2rem] border border-white/10 bg-[#07111f] shadow-[0_18px_70px_rgba(0,0,0,0.30)]">
               <a
                 href="https://sports.nimishraote.com/"
@@ -202,7 +202,7 @@ export function SiteShell() {
                 />
                 </div>
               </a>
-              <div className="flex flex-1 flex-col items-start p-6 sm:p-7">
+              <div className="flex w-full min-w-0 flex-1 flex-col p-6 sm:p-7">
                 <div className="flex flex-wrap gap-2">
                   <span className="rounded-full border border-sky-300/30 bg-sky-300/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-sky-200">
                     Flagship project
@@ -211,12 +211,12 @@ export function SiteShell() {
                     Live
                   </span>
                 </div>
-                <h3 className="mt-4 text-3xl font-bold tracking-tight text-white">Sports HQ</h3>
-                <p className="site-meta-copy mt-1 text-slate-200">Your sports. One place.</p>
-                <p className="site-card-copy mt-3 text-slate-300">
+                <h3 className="mt-4 w-full text-3xl font-bold leading-[2.25rem] tracking-tight text-white">Sports HQ</h3>
+                <p className="site-meta-copy mt-1 w-full text-slate-200">Your sports. One place.</p>
+                <p className="site-card-copy mt-3 w-full text-slate-300">
                   I wanted one place where I could follow my favorite sports, teams and players without having to use multiple apps. Sports HQ brings together live scores, news, schedules, standings, AI insights and interactive sports games.
                 </p>
-                <div className="mt-auto pt-6">
+                <div className="mt-auto w-full pt-6">
                   <a
                     href="https://sports.nimishraote.com/"
                     target="_blank"
@@ -248,7 +248,7 @@ export function SiteShell() {
                 />
                 </div>
               </a>
-              <div className="flex flex-1 flex-col items-start p-6 sm:p-7">
+              <div className="flex w-full min-w-0 flex-1 flex-col p-6 sm:p-7">
                 <div className="flex flex-wrap gap-2">
                   <span className="rounded-full border border-sky-300/30 bg-sky-300/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-sky-200">
                     Flagship project
@@ -257,12 +257,12 @@ export function SiteShell() {
                     Live
                   </span>
                 </div>
-                <h3 className="mt-4 text-3xl font-bold tracking-tight text-white">Rabbit Holes</h3>
-                <p className="site-meta-copy mt-1 text-slate-200">Follow your curiosity.</p>
-                <p className="site-card-copy mt-3 text-slate-300">
+                <h3 className="mt-4 w-full text-3xl font-bold leading-[2.25rem] tracking-tight text-white">Rabbit Holes</h3>
+                <p className="site-meta-copy mt-1 w-full text-slate-200">Follow your curiosity.</p>
+                <p className="site-card-copy mt-3 w-full text-slate-300">
                   One thing I look up often leads me to five others. Rabbit Holes explores trending Google searches in the US and around the world, explaining the stories behind them and recommending books, documentaries and podcasts.
                 </p>
-                <div className="mt-auto pt-6">
+                <div className="mt-auto w-full pt-6">
                   <a
                     href="https://rabbitholes.nimishraote.com/"
                     target="_blank"
