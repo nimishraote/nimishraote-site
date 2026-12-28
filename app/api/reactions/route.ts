@@ -8,7 +8,7 @@ type ReactionKey = "insightful" | "very_true" | "funny";
 type Counts = Record<ReactionKey, number>;
 const validReactionKeys = ["insightful", "very_true", "funny"] as const;
 const zeroCounts: Counts = { insightful: 0, very_true: 0, funny: 0 };
-const articleIds = new Set(["article-01", "article-02", "article-03", "article-04", "article-05", "article-06"]);
+const articleIds = new Set(["article-01", "article-02", "article-03", "article-04", "article-05", "article-06", "article-07"]);
 
 function getSql() {
   const url = process.env.REACTIONS_DATABASE_URL;

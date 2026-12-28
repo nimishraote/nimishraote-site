@@ -65,4 +65,14 @@ export const thoughts: Thought[] = [
     searchDescription: "Nimish Raote reflects on understanding root causes, connecting the pieces of complex problems, execution, and recognizing our own strengths and blind spots.",
     datePublished: "2026-12-28",
   },
+  {
+    number: "07",
+    title: "My First and Only Scooter",
+    excerpt: "Memories of my college days, my black LML Vespa Select and the trust my parents placed in me.",
+    href: "/thoughts/my-first-and-only-scooter",
+    searchTitle: "My First and Only Scooter: Memories of an LML Vespa Select",
+    searchDescription: "Nimish Raote remembers his first scooter, a black LML Vespa Select, and reflects on independence, parental trust and memories of college in India.",
+    datePublished: "2026-12-28",
+    images: ["/images/thoughts/my-first-and-only-scooter/vespa-select.webp"],
+  },
 ];
