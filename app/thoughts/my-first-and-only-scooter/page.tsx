@@ -35,7 +35,7 @@ export default function ArticleSevenPage() {
       </p>
 
       <p>
-        I would love to ride one again someday. Though I suspect my parents would have considerably less to worry about this time around.
+        I am not sure what I miss more, the scooter itself or that phase of my life.
       </p>
     </ThoughtArticleLayout>
   );
