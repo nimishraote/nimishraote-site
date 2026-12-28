@@ -48,12 +48,13 @@ export const thoughts: Thought[] = [
   },
   {
     number: "05",
-    title: "The World Beyond My Own",
+    title: "How Travel Has Changed the Way I See the World",
     excerpt: "A personal reflection on travel, culture, and how experiencing the world has shaped my perspective on life.",
     href: "/thoughts/the-world-beyond-my-own",
-    searchTitle: "The World Beyond My Own: How Travel Shapes Perspective",
+    searchTitle: "How Travel Has Changed the Way I See the World",
     searchDescription: "A personal essay by Nimish Raote on travel, architecture, art, culture, empathy and gratitude, illustrated with his own travel photographs.",
     datePublished: "2026-12-23",
+    dateModified: "2026-12-28",
     images: ["/images/thoughts/the-world-beyond-my-own/cover.webp","/images/thoughts/the-world-beyond-my-own/china.webp","/images/thoughts/the-world-beyond-my-own/milan.webp","/images/thoughts/the-world-beyond-my-own/cordoba.webp","/images/thoughts/the-world-beyond-my-own/mandu.webp","/images/thoughts/the-world-beyond-my-own/morocco.webp","/images/thoughts/the-world-beyond-my-own/village.webp","/images/thoughts/the-world-beyond-my-own/iceland.webp","/images/thoughts/the-world-beyond-my-own/night.webp","/images/thoughts/the-world-beyond-my-own/japan.webp","/images/thoughts/the-world-beyond-my-own/boat.webp"],
   },
   {

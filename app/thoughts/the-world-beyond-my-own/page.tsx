@@ -9,7 +9,7 @@ export default function TravelArticlePage() {
       <ThoughtArticleLayout
         articleId="article-05"
         number="05"
-        title="The World Beyond My Own"
+        title="How Travel Has Changed the Way I See the World"
         intro="A personal reflection on travel, culture, and how experiencing the world has shaped my perspective on life."
       >
         <div className={styles.content}>
