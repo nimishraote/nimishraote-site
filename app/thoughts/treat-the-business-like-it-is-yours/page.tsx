@@ -5,7 +5,7 @@ export default function ArticleFourPage() {
     <ThoughtArticleLayout
       articleId="article-04"
       number="04"
-      title="What I’m Taking With Me From TikTok to Fanatics"
+      title="What I Am Taking With Me From TikTok to Fanatics"
       intro="As I come to the end of my journey with TikTok, I have been thinking about what I will carry forward."
     >
       <p>

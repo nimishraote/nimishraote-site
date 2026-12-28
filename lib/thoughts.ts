@@ -39,7 +39,7 @@ export const thoughts: Thought[] = [
   },
   {
     number: "04",
-    title: "What I’m Taking With Me From TikTok to Fanatics",
+    title: "What I Am Taking With Me From TikTok to Fanatics",
     excerpt:
       "Reflections on leaving TikTok, what I am carrying forward, and the opportunity ahead at Fanatics.",
     href: "/thoughts/treat-the-business-like-it-is-yours",
