@@ -1,0 +1,45 @@
+name: Capture Sports HQ preview image
+on:
+  push:
+    branches: [rabbit-holes-feature-preview]
+    paths: ['.github/workflows/capture-sports-preview.yml']
+permissions:
+  contents: write
+jobs:
+  capture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Install screenshot browser
+        run: |
+          npm install --prefix /tmp/sports-preview --no-save --no-package-lock playwright@1.51.1
+          /tmp/sports-preview/node_modules/.bin/playwright install --with-deps chromium
+      - name: Capture public Sports HQ homepage
+        run: |
+          mkdir -p public/images
+          node --input-type=module <<'JS'
+          import { chromium } from '/tmp/sports-preview/node_modules/playwright/index.mjs';
+          import assert from 'node:assert/strict';
+          const browser = await chromium.launch();
+          try {
+            const page = await browser.newPage({viewport:{width:1440,height:900},deviceScaleFactor:1});
+            await page.route('**/*', route => ['POST','PUT','PATCH','DELETE'].includes(route.request().method()) ? route.abort() : route.continue());
+            const response=await page.goto('https://sports.nimishraote.com/',{waitUntil:'domcontentloaded',timeout:30000});
+            assert.equal(response.status(),200);
+            await page.evaluate(()=>document.fonts.ready);
+            await page.waitForTimeout(2500);
+            assert.match(await page.title(),/sport/i);
+            await page.screenshot({path:'public/images/sports-hq-home.jpg',type:'jpeg',quality:92,animations:'disabled'});
+          } finally {await browser.close();}
+          JS
+      - name: Save screenshot on preview branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/images/sports-hq-home.jpg
+          git diff --cached --quiet || git commit -m "Capture Sports HQ live homepage screenshot"
+          git push origin HEAD:rabbit-holes-feature-preview
