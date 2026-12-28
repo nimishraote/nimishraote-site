@@ -1,0 +1,73 @@
+name: Capture diverse project previews
+on:
+  push:
+    branches: [rabbit-holes-feature-preview]
+    paths: ['.github/workflows/capture-project-previews.yml']
+permissions:
+  contents: write
+jobs:
+  capture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: |
+          npm install --prefix /tmp/previews --no-save --no-package-lock playwright@1.51.1
+          /tmp/previews/node_modules/.bin/playwright install --with-deps chromium
+      - name: Capture real project screens
+        run: |
+          node --input-type=module <<'JS'
+          import { chromium } from '/tmp/previews/node_modules/playwright/index.mjs';
+          import assert from 'node:assert/strict';
+          import { randomBytes } from 'node:crypto';
+          const browser=await chromium.launch();
+          try {
+            const rh=await browser.newPage({viewport:{width:1440,height:900},deviceScaleFactor:1});
+            await rh.route('**/*', r=>['POST','PUT','PATCH','DELETE'].includes(r.request().method())?r.abort():r.continue());
+            await rh.goto('https://rabbitholes.nimishraote.com/',{waitUntil:'domcontentloaded',timeout:30000});
+            await rh.locator('body[data-catalog-ready=live]').waitFor({timeout:20000});
+            await rh.locator('[data-region="PERSONAL"]').click();
+            for(const cat of ['Science','Culture','Technology','History']) {
+              await rh.locator('[data-interest="'+cat+'"]').click();
+            }
+            await rh.locator('#personal a').first().waitFor({state:'visible'});
+            await rh.evaluate(()=>document.fonts.ready);
+            const titles=await rh.locator('#personal a').allTextContents();
+            assert(titles.length>=4 && !titles.slice(0,4).some(t=>/patriots/i.test(t)));
+            await rh.screenshot({path:'public/images/rabbit-holes-discover.jpg',type:'jpeg',quality:92,animations:'disabled'});
+            console.log('Captured diverse For You selection');
+            await rh.close();
+            const sport=await browser.newPage({viewport:{width:1440,height:900},deviceScaleFactor:1});
+            const base='https://sports.nimishraote.com';
+            await sport.goto(base+'/auth',{waitUntil:'domcontentloaded',timeout:30000});
+            const email='sports-hq-preview-'+Date.now()+'@example.com';
+            const password=randomBytes(24).toString('hex')+'Aa1!';
+            const signup=await sport.request.post(base+'/api/auth/sign-up/email',{headers:{origin:base,'content-type':'application/json'},data:{name:'Sports HQ Preview',email,password}});
+            console.log('Temporary preview signup HTTP',signup.status());
+            if(!signup.ok()) throw Error('Could not create isolated preview session');
+            try {
+              await sport.goto(base+'/leagues?league=nba',{waitUntil:'domcontentloaded',timeout:60000});
+              await sport.locator('.leagueTable tbody tr').first().waitFor({timeout:45000});
+              await sport.evaluate(()=>document.fonts.ready);
+              await sport.waitForTimeout(2200);
+              // Mask account controls, not any league content.
+              await sport.screenshot({path:'public/images/sports-hq-home.jpg',type:'jpeg',quality:92,animations:'disabled',mask:[sport.locator('button.profile'),sport.getByText(email,{exact:true})],maskColor:'#111827'});
+              console.log('Captured authenticated NBA league view');
+            } finally {
+              // End only the synthetic user's own session.
+              await sport.request.post(base+'/api/auth/sign-out',{headers:{origin:base,'content-type':'application/json'},data:{}}).catch(()=>{});
+              await sport.close();
+            }
+          } finally { await browser.close(); }
+          JS
+      - name: Save captures on preview branch
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/images/rabbit-holes-discover.jpg public/images/sports-hq-home.jpg
+          git diff --cached --quiet || git commit -m "Refresh real featured project screenshots"
+          git push origin HEAD:rabbit-holes-feature-preview
