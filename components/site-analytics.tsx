@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import posthog from "posthog-js";
+import { audienceAllowed } from "../lib/audience";
 
 const POSTHOG_PROJECT_TOKEN = "phc_qdV8n3ssv4kjMgCAbMyx5EwuUSDrNJAcAHipoGAJK9TG";
 const POSTHOG_HOST = "https://us.i.posthog.com";
@@ -14,7 +15,7 @@ const PROJECTS: Record<string, string> = {
 };
 
 function capture(event: string, properties: Record<string, string | number | boolean> = {}) {
-  posthog.capture(event, properties);
+  if (audienceAllowed()) posthog.capture(event, properties);
 }
 
 function destinationType(href: string) {
@@ -28,8 +29,10 @@ export default function SiteAnalytics() {
   const pathname = usePathname();
 
   useEffect(() => {
+    if (!audienceAllowed()) return;
     posthog.init(POSTHOG_PROJECT_TOKEN, {
       api_host: POSTHOG_HOST,
+      before_send: event => audienceAllowed() ? event : null,
       person_profiles: "identified_only",
       capture_pageview: false,
       capture_pageleave: true,
@@ -41,6 +44,7 @@ export default function SiteAnalytics() {
   }, []);
 
   useEffect(() => {
+    if (!audienceAllowed()) return;
     const path = pathname || "/";
 
     posthog.capture("$pageview", {
@@ -56,6 +60,7 @@ export default function SiteAnalytics() {
   }, [pathname]);
 
   useEffect(() => {
+    if (!audienceAllowed()) return;
     const visitKey = "nimishraote_first_visit";
     const firstVisit = window.localStorage.getItem(visitKey);
     if (firstVisit) {
